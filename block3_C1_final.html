@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@300;400;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f7f6f2;
+    font-family: 'DM Sans', sans-serif;
+    padding: 32px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  /* ── Intro ── */
+  .intro-text { max-width: 680px; width: 100%; animation: fadeUp .4s ease both; }
+  .intro-label { font-size: 18px; font-weight: 700; color: #1c3f6e; margin-bottom: 6px; line-height: 1.3; }
+  .intro-sub   { font-size: 14px; color: #444; line-height: 1.7; }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(10px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── Insurance card ── */
+  .ins-card {
+    max-width: 680px; width: 100%; background: #fff;
+    border-radius: 12px; border: 1px solid #c8d0da;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden; animation: fadeUp .4s ease .05s both;
+  }
+  .ins-card-top {
+    background: linear-gradient(135deg, #1c3f6e 0%, #2a5fa8 100%);
+    padding: 14px 18px 12px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .ins-logo {
+    font-size: 18px; font-weight: 700; color: #fff;
+    letter-spacing: -0.02em; font-family: 'Source Serif 4', serif;
+  }
+  .ins-logo span { color: #7eb8f7; }
+  .ins-plan-name {
+    font-size: 10px; color: #a8c8f0;
+    margin-top: 3px; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .ins-network { text-align: right; font-size: 10px; color: #a8c8f0; line-height: 1.5; }
+  .ins-network strong { color: #fff; display: block; font-size: 11px; }
+
+  .ins-card-mid {
+    background: #f7f9fc; border-top: 3px solid #c0392b;
+    border-bottom: 1px solid #dde3ea; padding: 10px 18px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 12px;
+  }
+  .ins-field { font-size: 10.5px; color: #333; line-height: 1.5; }
+  .ins-field .ifl { font-size: 9px; color: #888; text-transform: uppercase; letter-spacing: 0.05em; display: block; }
+  .ins-field .ifv { font-weight: 600; color: #111; }
+
+  .ins-card-bottom {
+    padding: 8px 18px 10px; background: #fff;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 12px;
+  }
+  .ins-benefit { font-size: 10px; line-height: 1.5; }
+  .ins-benefit .ibl { font-size: 8.5px; color: #999; text-transform: uppercase; letter-spacing: 0.05em; display: block; }
+  .ins-benefit .ibv { font-weight: 700; color: #1c3f6e; font-size: 12px; }
+
+  /* ── EOB card ── */
+  .eob-card {
+    max-width: 680px; width: 100%; background: #fff;
+    border: 1px solid #c0c8d4; box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    animation: fadeUp .5s ease .1s both;
+  }
+  .eob-topbar {
+    background: #1c3f6e; color: #fff; font-size: 12px; font-weight: 600;
+    padding: 7px 14px; display: flex; justify-content: space-between;
+    align-items: center; letter-spacing: 0.03em;
+  }
+  .eob-topbar .pg { font-weight: 400; font-size: 11px; opacity: .8; }
+
+  .not-bill {
+    background: #f0f0ee; border-bottom: 1px solid #ddd;
+    padding: 4px 14px; font-size: 10.5px; font-style: italic; color: #666;
+  }
+
+  .eob-meta {
+    display: grid; grid-template-columns: 1fr auto;
+    border-bottom: 1px solid #c8d0da;
+  }
+  .meta-fields {
+    padding: 10px 14px; border-right: 1px solid #dde3ea;
+    font-size: 11px; line-height: 1.9; color: #333;
+  }
+  .meta-fields .row { display: flex; }
+  .meta-fields .lbl { width: 108px; font-weight: 600; color: #1c3f6e; font-size: 10.5px; flex-shrink: 0; }
+
+  .meta-resp {
+    width: 170px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 10px 12px; gap: 4px;
+  }
+  .meta-resp .rlbl { font-size: 10px; font-weight: 600; color: #555; line-height: 1.35; }
+  .meta-resp .ramt { font-family: 'Source Serif 4', serif; font-size: 26px; font-weight: 600; color: #1c3f6e; }
+  .meta-resp .rnote { font-size: 9px; color: #888; font-style: italic; line-height: 1.3; }
+
+  .info-box {
+    margin: 7px 10px; border: 1px solid #c8d0da; padding: 6px 10px;
+    font-size: 10px; line-height: 1.5; color: #444; background: #fafbfc;
+  }
+  .info-box strong { font-size: 10.5px; display: block; margin-bottom: 2px; color: #222; }
+
+  .prov-note {
+    font-size: 10px; font-style: italic; padding: 3px 10px 5px;
+    color: #555; border-bottom: 1px solid #e0e4ea; line-height: 1.4; background: #fafbfc;
+  }
+
+  /* Claim table — same layout always, just scale down on mobile */
+  .ct-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    display: block;
+  }
+  table.ct { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+  table.ct th {
+    background: #dce8f5; border: 1px solid #b0bece; padding: 5px 4px;
+    text-align: center; font-weight: 600; font-size: 9.5px;
+    line-height: 1.25; color: #1c3f6e; white-space: nowrap;
+  }
+  table.ct th.left { text-align: left; }
+  table.ct td {
+    border: 1px solid #cdd4dc; padding: 5px 4px;
+    text-align: right; color: #222; white-space: nowrap;
+  }
+  table.ct td.svc { text-align: left; font-size: 10px; line-height: 1.3; color: #333; white-space: normal; }
+  table.ct tr.totrow td { font-weight: 600; background: #f2f5f8; color: #111; }
+  table.ct td.mem { font-weight: 700; color: #9b1c1c; }
+
+  /* Accumulator */
+  .accum { border-top: 2px solid #b0bece; }
+  .accum-title {
+    background: #dce8f5; font-size: 9.5px; font-weight: 600; color: #1c3f6e;
+    padding: 4px 12px; text-align: center; border-bottom: 1px solid #b0bece;
+    letter-spacing: 0.03em; text-transform: uppercase;
+  }
+  table.at { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+  table.at td { border: 1px solid #dde3ea; padding: 4px 10px; color: #333; }
+  table.at td:first-child {
+    width: 58px; font-weight: 600; background: #eef3f8;
+    text-align: center; font-size: 9.5px; color: #1c3f6e;
+  }
+
+  .eob-footer {
+    font-size: 8.5px; text-align: right; padding: 3px 12px;
+    color: #aaa; border-top: 1px solid #eee;
+  }
+
+  /* ════════════════════════════════════
+     MOBILE — same layout, scale down only
+     ════════════════════════════════════ */
+  @media (max-width: 480px) {
+    body { padding: 16px 8px; gap: 10px; }
+
+    /* Intro */
+    .intro-label { font-size: 14px; }
+    .intro-sub   { font-size: 12px; }
+
+    /* Insurance card */
+    .ins-card-top  { padding: 10px 12px 8px; }
+    .ins-logo      { font-size: 14px; }
+    .ins-plan-name { font-size: 8.5px; }
+    .ins-network   { font-size: 8.5px; }
+    .ins-network strong { font-size: 9px; }
+    .ins-card-mid  { padding: 7px 12px; gap: 3px 8px; }
+    .ins-field     { font-size: 9px; }
+    .ins-field .ifl { font-size: 7.5px; }
+    .ins-card-bottom { padding: 6px 12px 8px; gap: 3px 8px; }
+    .ins-benefit .ibl { font-size: 7px; }
+    .ins-benefit .ibv { font-size: 10px; }
+
+    /* EOB top bar */
+    .eob-topbar { font-size: 9.5px; padding: 5px 10px; }
+    .eob-topbar .pg { font-size: 9px; }
+    .not-bill { font-size: 8.5px; padding: 3px 10px; }
+
+    /* Meta header — keep side by side, just scale */
+    .meta-fields { font-size: 9px; padding: 7px 10px; line-height: 1.75; }
+    .meta-fields .lbl { width: 82px; font-size: 8.5px; }
+    .meta-resp { width: 120px; padding: 7px 8px; gap: 2px; }
+    .meta-resp .rlbl { font-size: 7.5px; }
+    .meta-resp .ramt { font-size: 20px; }
+    .meta-resp .rnote { font-size: 7px; }
+
+    /* Info boxes */
+    .info-box { font-size: 8.5px; padding: 4px 8px; margin: 4px 7px; }
+    .info-box strong { font-size: 9px; }
+    .prov-note { font-size: 8.5px; padding: 3px 8px; }
+
+    /* Claim table — scale down, allow scroll for overflow */
+    .ct-wrap {
+      overflow-x: scroll !important;
+      -webkit-overflow-scrolling: touch !important;
+      touch-action: pan-x pan-y;
+    }
+    table.ct { font-size: 8.5px; min-width: 500px; }
+    table.ct th { font-size: 7.5px; padding: 3px 3px; }
+    table.ct td { font-size: 8.5px; padding: 3px 3px; }
+    table.ct td.svc { font-size: 8px; }
+
+    /* Accumulator */
+    .accum-title { font-size: 8px; padding: 3px 8px; }
+    table.at { font-size: 9px; }
+    table.at td { padding: 3px 7px; }
+    table.at td:first-child { font-size: 8px; width: 48px; }
+
+    .eob-footer { font-size: 7.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="intro-text">
+  <p class="intro-label">Suppose the following is the Explanation of Benefits (EOB) from your most recent doctor visit.</p>
+  <p class="intro-sub">Please read it as you normally would.</p>
+</div>
+
+<div class="ins-card">
+  <div class="ins-card-top">
+    <div>
+      <div class="ins-logo">Clarity<span>Health</span></div>
+      <div class="ins-plan-name">PPO Select Plan</div>
+    </div>
+    <div class="ins-network">
+      <strong>STATE/LOCAL NETWORK</strong>
+      Effective: 01/01/2024
+    </div>
+  </div>
+  <div class="ins-card-mid">
+    <div class="ins-field"><span class="ifl">Member Name</span><span class="ifv">Jordan Lee</span></div>
+    <div class="ins-field"><span class="ifl">Group #</span><span class="ifv">WI-STATE-001</span></div>
+    <div class="ins-field"><span class="ifl">Member ID</span><span class="ifv">XXX-XXX-0001</span></div>
+  </div>
+  <div class="ins-card-bottom">
+    <div class="ins-benefit">
+      <span class="ibl">Deductible</span>
+      <span class="ibv">$1,500</span>
+    </div>
+    <div class="ins-benefit">
+      <span class="ibl">Coinsurance</span>
+      <span class="ibv">20%</span>
+    </div>
+    <div class="ins-benefit">
+      <span class="ibl">Out-of-Pocket Max</span>
+      <span class="ibv">$2,500</span>
+    </div>
+  </div>
+</div>
+
+<div class="eob-card">
+
+  <div class="eob-topbar">
+    <span>EXPLANATION OF BENEFITS (EOB)</span>
+    <span class="pg">Page 1 of 1</span>
+  </div>
+
+  <div class="not-bill">THIS IS NOT A BILL &nbsp;·&nbsp; Please remit payment to your provider of service upon receipt of an invoice if you have not previously paid.</div>
+
+  <div class="eob-meta">
+    <div class="meta-fields">
+      <div class="row"><span class="lbl">Policyholder:</span><span>Jordan Lee</span></div>
+      <div class="row"><span class="lbl">Group #:</span><span>WI-STATE-001</span></div>
+      <div class="row"><span class="lbl">Member #:</span><span>XXX-XXX-0001</span></div>
+      <div class="row"><span class="lbl">Claim #:</span><span>CLM-2024-8821</span></div>
+      <div class="row"><span class="lbl">Provider:</span><span>Primary Care Clinic</span></div>
+      <div class="row"><span class="lbl">Account #:</span><span>ACC-00441</span></div>
+      <div class="row"><span class="lbl">Processed:</span><span>10/15/2024</span></div>
+    </div>
+    <div class="meta-resp">
+      <div class="rlbl">Total Member<br>Responsibility<br>for this Claim</div>
+      <div class="ramt">$40.00</div>
+      <div class="rnote">This is not a bill.<br>Pay your provider<br>upon receipt of invoice.</div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>Important Information — Please Read</strong>
+    This document serves as notice of a benefit determination. If you think this determination was made in error, you have the right to appeal. If you suspect fraud please call us toll-free at XXX-XXX-XXXX.
+  </div>
+
+  <div class="prov-note">
+    *This claim is from a participating provider. Any amount listed in the copay, coinsurance, or deductible columns remain your responsibility. Your insurance carrier has made payment to the provider for the amount listed in the Paid/Capitated column.
+  </div>
+
+  <div class="ct-wrap">
+    <table class="ct">
+      <thead>
+        <tr>
+          <th class="left" style="width:130px;">Service Code<br>& Description</th>
+          <th>Date of<br>Service</th>
+          <th>Amount<br>Billed</th>
+          <th>Amount<br>Allowable</th>
+          <th>Co-ins</th>
+          <th>Deductible</th>
+          <th style="color:#9b1c1c;">Member<br>Pays</th>
+          <th>Paid/<br>Capitated</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="svc">99213 OFFICE<br>VISIT EST. PAT.</td>
+          <td>10/10/24</td>
+          <td>$200.00</td>
+          <td>$200.00</td>
+          <td>$40.00</td>
+          <td>$0.00</td>
+          <td class="mem">$40.00</td>
+          <td>$160.00</td>
+        </tr>
+        <tr class="totrow">
+          <td class="svc" colspan="2">TOTALS:</td>
+          <td>$200.00</td>
+          <td>$200.00</td>
+          <td>$40.00</td>
+          <td>$0.00</td>
+          <td class="mem">$40.00</td>
+          <td>$160.00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ACCUMULATOR -->
+  <div class="accum">
+    <div class="accum-title">Accumulation Information — Data shown below is as of the EOB print date</div>
+    <table class="at">
+      <tr>
+        <td>00500</td>
+        <td>YOU HAVE MET $1,500.00 OF YOUR $1,500.00 SINGLE DEDUCTIBLE</td>
+      </tr>
+      <tr>
+        <td>00504</td>
+        <td>YOU HAVE MET $1,540.00 OF YOUR $2,500.00 SINGLE OUT OF POCKET MAXIMUM</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="eob-footer">UH01171 (0817)</div>
+
+</div>
+
+</body>
+</html>
